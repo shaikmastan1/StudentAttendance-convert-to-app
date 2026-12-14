@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Individual project report: Student Attendance System">
+<title>Student Attendance System | Project Report</title>
+<style>
+:root{--navy:#12345a;--blue:#2463a6;--pale:#edf4fb;--ink:#243247;--muted:#64748b;--line:#dbe3ec;--paper:#fff;--bg:#f3f6fa}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(125deg,#102d4e,#1f5b91);color:#fff;padding:54px 22px 48px}
+.hero{max-width:1100px;margin:auto}.eyebrow{text-transform:uppercase;letter-spacing:.13em;font-size:.78rem;font-weight:700;opacity:.82}
+h1{font-size:clamp(2.1rem,5vw,3.5rem);line-height:1.12;margin:14px 0 10px}
+.subtitle{font-size:1.2rem;color:#dceafa;margin:0 0 26px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;max-width:850px}
+.meta div{background:#ffffff16;border:1px solid #ffffff35;border-radius:10px;padding:11px 14px}
+.meta small{display:block;color:#c8d9eb;font-size:.75rem}.meta strong{font-size:.95rem}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 3px 12px #132b4510}
+.navinner{max-width:1100px;margin:auto;padding:10px 18px;display:flex;gap:8px;overflow-x:auto;white-space:nowrap}
+nav a{color:var(--navy);text-decoration:none;font-size:.86rem;font-weight:650;padding:7px 10px;border-radius:7px}
+nav a:hover{background:var(--pale)}
+main{max-width:1100px;margin:30px auto;padding:0 18px 60px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px}
+.toc{align-self:start;position:sticky;top:72px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}
+.toc h2{font-size:1rem;margin:0 0 10px;color:var(--navy)}
+.toc a{display:block;text-decoration:none;color:#42536a;font-size:.85rem;padding:5px 0;line-height:1.35}
+.toc a:hover{color:var(--blue)}
+.content{min-width:0}.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px 30px;margin-bottom:18px;box-shadow:0 5px 18px #17324d08}
+h2{color:var(--navy);font-size:1.55rem;line-height:1.3;margin:0 0 15px}
+h3{color:#214e7d;font-size:1.12rem;margin:22px 0 8px}
+p{margin:0 0 12px}ul,ol{padding-left:23px;margin:8px 0 14px}li{margin:5px 0}
+.kicker{color:var(--blue);font-weight:750;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+.callout{background:var(--pale);border-left:4px solid var(--blue);padding:14px 17px;border-radius:7px;margin:15px 0}
+table{border-collapse:collapse;width:100%;margin:12px 0 18px;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:#edf3f9;color:var(--navy)}
+.flow{background:#f7faff;border:1px solid #d6e4f2;border-radius:10px;padding:15px;font-weight:650;color:#214e7d;text-align:center}
+.formula{text-align:center;background:#f8fafc;border:1px dashed #9db4ca;border-radius:9px;padding:15px;font-weight:700;margin:15px 0}
+footer{text-align:center;color:var(--muted);padding:28px 16px;border-top:1px solid var(--line);font-size:.85rem}
+.top{display:inline-block;margin-top:10px;color:var(--blue);text-decoration:none;font-weight:650}
+@media(max-width:850px){main{grid-template-columns:1fr}.toc{position:static}.toc a{display:inline-block;margin-right:12px}.card{padding:22px 20px}}
+@media print{body{background:#fff}nav,.toc,.top{display:none}main{display:block;max-width:none;margin:0;padding:0}.card{box-shadow:none;break-inside:avoid;border:0;border-bottom:1px solid #ddd;border-radius:0;padding:20px 0}header{background:#fff;color:#12345a;padding:20px 0}.subtitle{color:#456} .meta div{background:#fff;border:1px solid #ccc}.meta small{color:#555}}
+</style>
+</head>
+<body>
+<header id="top">
+ <div class="hero">
+  <div class="eyebrow">University of East London · School of Architecture, Computing and Engineering</div>
+  <h1>Student Attendance System</h1>
+  <p class="subtitle">Individual Project Report · MSc Computer Science with Industrial Placement</p>
+  <div class="meta">
+   <div><small>Student name</small><strong>Mastan Vali Shaik</strong></div>
+   <div><small>Registration number</small><strong>2938212</strong></div>
+   <div><small>Academic year</small><strong>2026–2027</strong></div>
+   <div><small>Institution</small><strong>University of East London</strong></div>
+  </div>
+ </div>
+</header>
+<nav><div class="navinner">
+<a href="#abstract">Abstract</a><a href="#introduction">Introduction</a><a href="#problem">Problem</a><a href="#aim">Aim & objectives</a><a href="#scope">Scope</a><a href="#requirements">Requirements</a><a href="#design">Design</a><a href="#database">Database</a><a href="#calculation">Calculation</a><a href="#workflow">Workflow</a><a href="#implementation">Implementation</a><a href="#testing">Testing</a><a href="#security">Security</a><a href="#evaluation">Evaluation</a><a href="#references">References</a>
+</div></nav>
+<main>
+<aside class="toc">
+<h2>Report contents</h2>
+<a href="#abstract">Abstract</a><a href="#introduction">1. Introduction</a><a href="#problem">2. Problem Statement and Rationale</a><a href="#aim">3. Aim, Objectives and Questions</a><a href="#scope">4. Scope, Assumptions and Constraints</a><a href="#stakeholders">5. Stakeholders and User Roles</a><a href="#requirements">6. Requirements Analysis</a><a href="#design">7. System Design and Architecture</a><a href="#database">8. Database Design</a><a href="#calculation">9. Attendance Calculation</a><a href="#workflow">10. User Interface and Workflow</a><a href="#technology">11. Technology Stack</a><a href="#implementation">12. Implementation Plan</a><a href="#testing">13. Testing Strategy</a><a href="#security">14. Security, Privacy and Ethics</a><a href="#risks">15. Risks and Limitations</a><a href="#evaluation">16. Evaluation and Outcomes</a><a href="#future">17. Future Enhancements</a><a href="#conclusion">18. Conclusion</a><a href="#references">References</a><a href="#appendix">Appendices</a>
+</aside>
+<div class="content">
+<section class="card" id="abstract"><div class="kicker">Project overview</div><h2>Abstract</h2>
+<p>This report presents the analysis and proposed design of a Student Attendance System for recording, storing and reviewing student attendance through a web-based application. The system is intended to replace or reduce reliance on paper registers and disconnected spreadsheets.</p>
+<p>It provides authorised teachers or administrators with functions to manage student and class details, mark attendance for a selected class and date, review historical records, and calculate attendance percentages. The proposed implementation uses HTML, CSS and JavaScript for the user interface, Python with Flask for application routes and business logic, and SQLite for data persistence.</p>
+<div class="callout"><strong>Project status:</strong> This is an academic project report describing a design and implementation approach. It does not claim completed deployment or measured performance. Such claims should be added only after the application has been built and tested.</div>
+</section>
+<section class="card" id="introduction"><h2>1. Introduction</h2>
+<p>Attendance is an important administrative activity in schools, colleges and universities. Accurate attendance information helps teaching staff understand participation, identify repeated absence and maintain reliable records. Manual paper registers or separate spreadsheets can be slow to search, difficult to consolidate, vulnerable to transcription mistakes and inconvenient when historical reports are required.</p>
+<p>The proposed Student Attendance System is a small web application that centralises core attendance tasks. A teacher or administrator signs in, selects a class and date, reviews the student list, records each student's status and saves the session. Authorised users can then review attendance history and calculate percentages.</p>
+<p>The system is a focused prototype demonstrating requirements analysis, web development, database modelling, validation, access control and software testing. It is not intended to replace a full institutional student information system.</p>
+</section>
+<section class="card" id="problem"><h2>2. Problem Statement and Rationale</h2>
+<p>Paper-based or spreadsheet-based attendance processes can lead to repeated entry of student details, inconsistent formats between classes, difficulty locating older records, accidental duplicate entries, calculation errors and limited visibility of attendance trends. Sharing and backup may also be inconsistent when records are stored on individual devices.</p>
+<p>A central database-backed application can reduce these difficulties by storing student, class and attendance information in a structured form. Validation can prevent incomplete records, while a uniqueness rule can prevent multiple attendance records for the same student in the same class session. Search and reporting functions can make information easier to retrieve.</p>
+<div class="callout">These benefits depend on correct implementation, user training, access restrictions and regular backups. Software alone cannot guarantee accurate attendance if users enter incorrect information.</div>
+</section>
+<section class="card" id="aim"><h2>3. Aim, Objectives and Development Questions</h2>
+<h3>Aim</h3><p>To design and develop a simple, secure and user-friendly web-based Student Attendance System that supports student management, daily attendance recording and attendance reporting.</p>
+<h3>Objectives</h3><ul><li>Analyse the needs of teachers and administrators who record attendance.</li><li>Define functional and non-functional requirements for a small attendance application.</li><li>Design a relational database for users, students, classes and attendance sessions.</li><li>Build a browser-based interface using HTML, CSS and JavaScript.</li><li>Use Python and Flask to handle requests, validate input and connect the interface to the database.</li><li>Store and retrieve data using SQLite and apply appropriate database constraints.</li><li>Provide student search, attendance history and percentage calculations.</li><li>Develop a test plan covering normal use, invalid input, duplicate records, access control and error handling.</li><li>Evaluate the design against usability, reliability, security and maintainability criteria.</li></ul>
+<h3>Development questions</h3><ol><li>How can a simple web application make routine attendance recording easier to manage?</li><li>Which database relationships and constraints help maintain consistent records?</li><li>What tests are needed to check that attendance calculations and saved records are reliable?</li></ol>
+</section>
+<section class="card" id="scope"><h2>4. Scope, Assumptions and Constraints</h2>
+<h3>In scope</h3><ul><li>Authorised-user login.</li><li>Student creation, viewing, updating and deletion where permitted.</li><li>Class management and class/date selection.</li><li>Marking students present or absent, with optional authorised statuses such as late or excused.</li><li>Saving attendance, searching students and viewing past records.</li><li>Calculating attendance percentages for a defined period.</li></ul>
+<h3>Out of scope for the first version</h3><p>Biometric or facial recognition, GPS tracking, automated links to university systems, parent/student portals, timetable integration, SMS/email notifications, complex multi-campus administration and production-scale cloud deployment.</p>
+<h3>Assumptions and constraints</h3><p>The first version is intended for a small number of authorised staff, using a modern browser and running locally or on a controlled server. Fictional or anonymised data should be used during development. Constraints include limited project time, a simple database, no confirmed institutional integration and the need to validate features through actual testing.</p>
+</section>
+<section class="card" id="stakeholders"><h2>5. Stakeholders and User Roles</h2>
+<p>Primary stakeholders are teachers, administrative staff, students whose records are held, the institution responsible for the data, and the project supervisor or assessor.</p>
+<table><thead><tr><th>Role</th><th>Responsibilities / needs</th></tr></thead><tbody><tr><td>Administrator</td><td>Manages users, classes and student records; reviews reports.</td></tr><tr><td>Teacher</td><td>Views assigned classes, records attendance and reviews records for those classes.</td></tr><tr><td>Read-only reviewer (optional)</td><td>Views authorised reports without changing attendance.</td></tr><tr><td>Student</td><td>Data subject whose attendance information must be accurate and appropriately handled.</td></tr></tbody></table>
+<p>Permissions should be enforced on the server, not only by hiding buttons in the browser.</p>
+</section>
+<section class="card" id="requirements"><h2>6. Requirements Analysis</h2>
+<h3>6.1 Functional requirements</h3>
+<table><thead><tr><th>ID</th><th>Requirement</th></tr></thead><tbody>
+<tr><td>FR1</td><td>Require users to authenticate before accessing protected pages.</td></tr><tr><td>FR2</td><td>Allow administrators to create, view, update and deactivate student records.</td></tr><tr><td>FR3</td><td>Allow authorised users to create and manage classes.</td></tr><tr><td>FR4</td><td>Allow teachers to select a class and attendance date.</td></tr><tr><td>FR5</td><td>Display students associated with the selected class.</td></tr><tr><td>FR6</td><td>Allow an attendance status to be assigned to each student.</td></tr><tr><td>FR7</td><td>Validate and save attendance records.</td></tr><tr><td>FR8</td><td>Prevent duplicate attendance records for the same student and class session.</td></tr><tr><td>FR9</td><td>Display attendance history filtered by student, class and date range where authorised.</td></tr><tr><td>FR10</td><td>Calculate attendance percentage using a clearly defined denominator.</td></tr><tr><td>FR11</td><td>Provide search and summary information.</td></tr><tr><td>FR12</td><td>Display understandable validation and error messages.</td></tr><tr><td>FR13</td><td>Allow users to log out.</td></tr></tbody></table>
+<h3>6.2 Non-functional requirements</h3><ul><li><strong>Usability:</strong> clear labels, consistent controls and a short attendance workflow.</li><li><strong>Performance:</strong> common searches and saves should complete promptly for a small prototype dataset.</li><li><strong>Reliability:</strong> successful saves persist correct values; failed saves do not leave partial records.</li><li><strong>Security:</strong> protected routes require authentication and role checks; passwords are not stored in plain text; input is validated.</li><li><strong>Privacy:</strong> collect and display only necessary student information.</li><li><strong>Maintainability:</strong> separate routes, database operations, templates and validation into understandable modules.</li><li><strong>Portability:</strong> run in a documented Python environment.</li><li><strong>Accessibility:</strong> labelled forms, keyboard operation and readable contrast.</li><li><strong>Backup and recovery:</strong> back up the database and test restoration before real data is used.</li></ul>
+<h3>6.3 Acceptance criteria</h3><p>An authorised user should be able to sign in, select a class and date, mark each student, save the records, reopen the session and see saved statuses, and generate a correct percentage from the defined statuses. Unauthorised access, duplicate submissions and invalid input must be handled safely. Each criterion requires test evidence.</p>
+</section>
+<section class="card" id="design"><h2>7. System Design and Architecture</h2>
+<p>The proposed application uses a three-layer design:</p>
+<table><thead><tr><th>Layer</th><th>Technology / responsibility</th></tr></thead><tbody><tr><td>Presentation</td><td>HTML templates, CSS and limited JavaScript.</td></tr><tr><td>Application</td><td>Flask routes, authentication, validation, attendance calculations and database transactions.</td></tr><tr><td>Data</td><td>SQLite database storing users, students, classes and attendance records.</td></tr></tbody></table>
+<h3>Typical request flow</h3><div class="flow">Browser request → Flask session and permission check → Input validation → Parameterised database query → Page or confirmation response</div>
+<p>Attendance should be saved in a transaction so the session is either saved consistently or rolled back if an error occurs.</p>
+<h3>Proposed modules</h3><ul><li>Authentication and session handling</li><li>Student management</li><li>Class management</li><li>Attendance entry</li><li>Attendance history and reports</li><li>Database access and validation</li></ul>
+<p>Separating these responsibilities makes the application easier to test and maintain. A larger production system might require a server database and institutional identity provider rather than SQLite and local accounts.</p>
+</section>
+<section class="card" id="database"><h2>8. Database Design</h2>
+<p>Primary keys identify records and foreign keys represent relationships. The simplified logical design is:</p>
+<table><thead><tr><th>Table</th><th>Suggested fields</th></tr></thead><tbody>
+<tr><td>Users</td><td>user_id (PK), username (unique), password_hash, role, active_flag, created_at</td></tr>
+<tr><td>Students</td><td>student_id (PK), student_number (unique), first_name, last_name, email (optional), active_flag</td></tr>
+<tr><td>Classes</td><td>class_id (PK), class_name, academic_year, teacher_user_id (FK to Users, where appropriate)</td></tr>
+<tr><td>Enrolments</td><td>enrolment_id (PK), student_id (FK), class_id (FK), start_date, end_date (optional)</td></tr>
+<tr><td>Attendance</td><td>attendance_id (PK), student_id (FK), class_id (FK), attendance_date, status, recorded_by (FK to Users), recorded_at, optional_note</td></tr>
+</tbody></table>
+<p>Recommended constraints include unique usernames, unique student numbers, valid status values and a uniqueness rule for the appropriate attendance key. For one session per class per day, this could be student_id + class_id + attendance_date. If multiple sessions can occur on the same day, use a separate session table and link attendance records to session_id.</p>
+<p>Foreign keys should be enabled in SQLite. Deleting a student should not silently erase historical attendance; deactivation or restricted deletion is usually safer.</p>
+<h3>Relationships</h3><ul><li>One user may be assigned to multiple classes.</li><li>A class can contain many students and a student can join multiple classes; Enrolments resolves this many-to-many relationship.</li><li>Each attendance record belongs to one student and one class/session and is recorded by one authorised user.</li></ul>
+</section>
+<section class="card" id="calculation"><h2>9. Attendance Calculation and Business Rules</h2>
+<p>The percentage formula must be explicit and consistent:</p>
+<div class="formula">Attendance percentage = (Counted attended sessions ÷ Eligible sessions) × 100</div>
+<p>The project must define whether statuses such as Late or Excused count as attended, and whether cancelled sessions or dates before a student's enrolment are excluded. For the simplest prototype, count Present as attended and treat Absent as not attended; explain any additional statuses separately.</p>
+<div class="callout"><strong>Example:</strong> Present for 18 of 20 eligible sessions gives (18 ÷ 20) × 100 = <strong>90%</strong>.</div>
+<p>The denominator should include only sessions for which the student was enrolled and attendance was expected. If no eligible sessions exist, display “No attendance data” rather than divide by zero. Rounding should be consistent, for example to one decimal place for display while retaining exact counts internally.</p>
+</section>
+<section class="card" id="workflow"><h2>10. User Interface and Main Workflow</h2>
+<p>The dashboard should present a small number of clear actions: Manage Students, Manage Classes, Mark Attendance, Attendance History and Reports. The attendance page should show the selected class and date prominently, list enrolled students, provide one status control per student and include a Save Attendance action.</p>
+<div class="flow">Login → Dashboard → Select Class → Select Date → Load Enrolled Students → Mark Statuses → Validate → Save Attendance → Confirmation → Review History / Report</div>
+<p>A confirmation should identify the class and date saved. Error messages should explain how to correct a problem without exposing technical details.</p>
+<h3>Suggested pages</h3><ul><li>Login</li><li>Dashboard</li><li>Student List and Student Form</li><li>Class List and Class Form</li><li>Mark Attendance</li><li>Attendance History</li><li>Student Attendance Summary</li><li>User Management (administrator only)</li></ul>
+<p>Responsive styling should keep forms usable on laptop and tablet screens. Destructive actions should ask for confirmation. Attendance edits should be restricted to authorised users and, if required by policy, recorded in an audit log.</p>
+</section>
+<section class="card" id="technology"><h2>11. Technology Stack and Development Tools</h2>
+<table><thead><tr><th>Technology</th><th>Purpose</th></tr></thead><tbody><tr><td>HTML</td><td>Semantic page structure.</td></tr><tr><td>CSS</td><td>Layout and responsive styling.</td></tr><tr><td>JavaScript</td><td>Small interactive features such as confirmation prompts and client-side usability improvements.</td></tr><tr><td>Python</td><td>Server-side logic.</td></tr><tr><td>Flask</td><td>URL routing and template rendering.</td></tr><tr><td>SQLite</td><td>Structured data storage without a separate database server.</td></tr><tr><td>VS Code, Git/GitHub, browser, DB Browser for SQLite</td><td>Development, version control, manual testing and database inspection.</td></tr></tbody></table>
+<p>The proposed stack is lightweight and suitable for a small learning project. Client-side validation must not replace server-side validation. Database queries should use parameter binding rather than string concatenation. Passwords should be stored using a recognised password-hashing mechanism from a trusted library or framework utility.</p>
+</section>
+<section class="card" id="implementation"><h2>12. Implementation Plan</h2>
+<ol><li><strong>Requirements:</strong> confirm roles, attendance statuses, calculation rules and acceptance criteria.</li><li><strong>Design:</strong> draw page wireframes, define the database schema and document the workflow.</li><li><strong>Environment setup:</strong> create a Python virtual environment, install Flask, create a project structure and initialise SQLite.</li><li><strong>Core data functions:</strong> implement authentication, student and class management, and database validation.</li><li><strong>Attendance:</strong> implement class/date selection, status entry, duplicate prevention, transactional saving and history views.</li><li><strong>Reporting:</strong> implement filters and percentage calculations.</li><li><strong>Testing:</strong> run functional, validation, security and usability tests; record defects and retest fixes.</li><li><strong>Documentation and demonstration:</strong> prepare setup instructions, test evidence, screenshots from the actual running application and a short demonstration script.</li></ol>
+<h3>Suggested folder structure</h3><pre style="white-space:pre-wrap;background:#f6f8fb;padding:15px;border-radius:8px;border:1px solid var(--line)">app.py
+database.py
+schema.sql
+templates/
+  base.html
+  login.html
+  dashboard.html
+  students.html
+  classes.html
+  attendance.html
+  history.html
+  report.html
+static/css/style.css
+static/js/app.js
+tests/
+requirements.txt
+README.md</pre>
+<p>This is a suggested structure, not evidence that these files already exist.</p>
+</section>
+<section class="card" id="testing"><h2>13. Testing Strategy and Test Cases</h2>
+<p>Unit tests should cover attendance percentage calculations, validation helpers and permission checks. Integration tests should verify Flask routes and database interactions. System tests should exercise the complete browser workflow. Usability checks should ask representative users to complete routine tasks. Security checks should include unauthenticated access, role restrictions, invalid form values, SQL injection-style input and session handling.</p>
+<p>The following are planned test cases. Actual results and evidence must be recorded after execution; tests must not be marked as passed until they have been run.</p>
+<table><thead><tr><th>ID</th><th>Test</th><th>Expected result</th></tr></thead><tbody>
+<tr><td>T1</td><td>Login with valid credentials</td><td>User reaches dashboard.</td></tr><tr><td>T2</td><td>Login with incorrect password</td><td>Access denied with a generic message.</td></tr><tr><td>T3</td><td>Open protected route while logged out</td><td>Redirect to login or access denied.</td></tr><tr><td>T4</td><td>Create student with valid required fields</td><td>Record is saved and displayed.</td></tr><tr><td>T5</td><td>Submit student form with a missing required field</td><td>Validation message; no invalid record.</td></tr><tr><td>T6</td><td>Mark attendance for a class/date and save</td><td>Statuses persist.</td></tr><tr><td>T7</td><td>Reopen the same class/date</td><td>Previously saved statuses are displayed.</td></tr><tr><td>T8</td><td>Submit the same attendance session twice</td><td>Duplicates are prevented or existing session is safely updated.</td></tr><tr><td>T9</td><td>Enter an invalid attendance status</td><td>Request is rejected.</td></tr><tr><td>T10</td><td>Calculate 18 attended sessions from 20 eligible sessions</td><td>90%.</td></tr><tr><td>T11</td><td>Calculate percentage with zero eligible sessions</td><td>“No attendance data” or equivalent.</td></tr><tr><td>T12</td><td>Teacher attempts to view an unassigned class</td><td>Access denied.</td></tr><tr><td>T13</td><td>Search using partial student name or number</td><td>Matching authorised records returned.</td></tr><tr><td>T14</td><td>Database save fails</td><td>Clear error handling and no partial session.</td></tr><tr><td>T15</td><td>Log out and use browser back button</td><td>Protected data unavailable without a valid session.</td></tr>
+</tbody></table>
+<div class="callout">Testing evidence should include test ID, date, environment, input, expected result, actual result, pass/fail, defect reference and screenshot or log where useful. The source report does not claim that these tests have been executed.</div>
+</section>
+<section class="card" id="security"><h2>14. Security, Privacy and Ethical Considerations</h2>
+<p>Attendance records are personal data when they relate to identifiable students. The system should collect only information needed for its purpose, restrict access by role, use strong password hashing, protect sessions, validate data on the server and use parameterised database queries. Error pages should not expose passwords, secret keys, SQL statements or student information. Fictional or anonymised records should be used for development and demonstrations wherever possible.</p>
+<p>If real student data is used in the UK, institutional policies and applicable data-protection requirements, including UK GDPR and the Data Protection Act 2018, must be followed. The project team should confirm the lawful basis, transparency requirements, retention period, access process, data-subject rights and approved storage arrangements with the institution. Data should not be uploaded to a personal cloud service or repository. Backups should be protected and tested, and access removed when a staff account is no longer authorised.</p>
+<p>Attendance data should not be treated as a complete measure of student engagement or performance. Errors should be correctable through an authorised process, and users should understand how statuses and percentages are calculated. Automated alerts or interventions should be reviewed by appropriate staff rather than relying on a percentage alone.</p>
+</section>
+<section class="card" id="risks"><h2>15. Risks, Limitations and Mitigations</h2>
+<table><thead><tr><th>Risk / limitation</th><th>Mitigation</th></tr></thead><tbody><tr><td>Inaccurate data entry</td><td>Clear forms, validation, confirmation and authorised correction.</td></tr><tr><td>Duplicate records</td><td>Database uniqueness constraints and safe update logic.</td></tr><tr><td>Unauthorised access</td><td>Server-side authentication, role checks and secure sessions.</td></tr><tr><td>Database loss</td><td>Scheduled backups and a tested restore procedure.</td></tr><tr><td>Scope expansion</td><td>Prioritise core features and defer advanced functions.</td></tr><tr><td>Calculation disputes</td><td>Document attendance-status rules and eligible-session definitions.</td></tr><tr><td>Prototype limitations</td><td>Recognise that local SQLite may not meet production availability, concurrency, backup and governance needs.</td></tr></tbody></table>
+<p>The design also depends on correct class enrolment and accurate session setup. It does not independently verify physical presence. An authorised user may change attendance unless stricter controls and audit logging are implemented. Integration with university timetables, identity systems or student records is outside the initial scope.</p>
+</section>
+<section class="card" id="evaluation"><h2>16. Evaluation and Expected Outcomes</h2>
+<p>Evaluation should compare the completed application with the acceptance criteria and requirements. Useful measures include whether all core workflows complete successfully, the proportion of planned tests passed, the number and severity of unresolved defects, the time taken by a user to record a class, and feedback about interface clarity. Timing or usability claims should be based on observed results and documented conditions.</p>
+<h3>Expected outcomes</h3><ul><li>A working small-scale prototype.</li><li>A relational data model.</li><li>A browser-based attendance workflow.</li><li>Search and history views.</li><li>A transparent attendance calculation.</li><li>Test evidence.</li></ul>
+<p>Learning outcomes include practice in requirements engineering, Python web development, database design, CRUD operations, authentication, software testing, version control and technical documentation. These are intended outcomes and must be confirmed by the final implementation and evaluation.</p>
+</section>
+<section class="card" id="future"><h2>17. Future Enhancements</h2>
+<p>Potential extensions include exporting authorised reports to CSV or PDF; configurable low-attendance alerts; an audit trail for edits; role-based access for teachers and administrators; timetable/session integration; mobile-responsive improvements; accessibility testing with assistive technology; cloud deployment with a managed database and backups; single sign-on through an approved identity provider; and dashboards showing attendance trends.</p>
+<p>Each enhancement should be prioritised against user need, project time, data-protection implications and security risk.</p>
+</section>
+<section class="card" id="conclusion"><h2>18. Conclusion</h2>
+<p>This report has defined a practical design for a Student Attendance System intended to reduce the effort involved in maintaining attendance records and make historical information easier to retrieve. It has described the problem, aim, objectives, scope, stakeholders, functional and non-functional requirements, architecture, database model, calculation rules, user workflow, implementation plan, testing strategy, security considerations and future extensions.</p>
+<p>The proposed combination of HTML, CSS, JavaScript, Python, Flask and SQLite is appropriate for a small educational prototype. The most important quality requirements are accurate records, clearly defined attendance calculations, access limited to authorised users and a usable workflow.</p>
+<div class="callout"><strong>Next step:</strong> implement the application, run and document the planned tests, capture genuine screenshots, and revise the evaluation section with actual findings. This report should not be interpreted as proof of deployment or successful testing until that evidence exists.</div>
+</section>
+<section class="card" id="references"><h2>References</h2>
+<ul>
+<li>Flask Documentation (n.d.) <em>Flask documentation.</em> Available at: <a href="https://flask.palletsprojects.com/" target="_blank" rel="noopener">https://flask.palletsprojects.com/</a> (Accessed: 12 October 2026).</li>
+<li>OWASP Foundation (2021) <em>OWASP Top 10: The Ten Most Critical Web Application Security Risks.</em> Available at: <a href="https://owasp.org/Top10/" target="_blank" rel="noopener">https://owasp.org/Top10/</a> (Accessed: 12 October 2026).</li>
+<li>SQLite (n.d.) <em>SQLite Documentation.</em> Available at: <a href="https://www.sqlite.org/docs.html" target="_blank" rel="noopener">https://www.sqlite.org/docs.html</a> (Accessed: 12 October 2026).</li>
+<li>Sommerville, I. (2016) <em>Software Engineering.</em> 10th ed. Pearson.</li>
+<li>Pressman, R.S. and Maxim, B.R. (2020) <em>Software Engineering: A Practitioner’s Approach.</em> 9th ed. McGraw-Hill Education.</li>
+<li>Information Commissioner’s Office (ICO) (n.d.) <em>Guide to data protection.</em> Available at: <a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/" target="_blank" rel="noopener">ICO UK GDPR guidance and resources</a> (Accessed: 12 October 2026).</li>
+</ul>
+</section>
+<section class="card" id="appendix"><h2>Appendix A: Demonstration Checklist</h2>
+<ul><li>Run the application in the intended environment.</li><li>Confirm the database is initialised.</li><li>Use fictional test data.</li><li>Check that administrator and teacher accounts are available.</li><li>Test login and logout.</li><li>Create a class and enrol students.</li><li>Mark and save attendance, then reopen the session.</li><li>Show attendance history and verify the percentage calculation.</li><li>Demonstrate one validation error.</li><li>Ensure passwords and real student details do not appear in screenshots.</li></ul>
+<h3>Evidence for the submitted version</h3><p>Include application screenshots with figure numbers and captions; database schema or ER diagram; selected source-code extracts; a completed test-results table; setup instructions; and a short statement of known limitations.</p>
+<h2 style="margin-top:28px">Appendix B: Suggested Test Results Table</h2>
+<p>Complete this table after running the system. Replace “Not run” with the actual outcome and add evidence references.</p>
+<table><thead><tr><th>Test ID</th><th>Test</th><th>Expected result</th><th>Actual result</th><th>Status</th><th>Evidence</th></tr></thead><tbody>
+<tr><td>T1</td><td>Valid login</td><td>Dashboard opens</td><td>Not run</td><td>Not run</td><td>Add screenshot/log</td></tr>
+<tr><td>T2</td><td>Invalid login</td><td>Access denied</td><td>Not run</td><td>Not run</td><td>Add screenshot/log</td></tr>
+<tr><td>T6</td><td>Save attendance</td><td>Records persist</td><td>Not run</td><td>Not run</td><td>Add screenshot/log</td></tr>
+<tr><td>T8</td><td>Duplicate session</td><td>No duplicate records</td><td>Not run</td><td>Not run</td><td>Add screenshot/log</td></tr>
+<tr><td>T10</td><td>18/20 attendance</td><td>90%</td><td>Not run</td><td>Not run</td><td>Add calculation evidence</td></tr>
+<tr><td>T12</td><td>Teacher opens unassigned class</td><td>Access denied</td><td>Not run</td><td>Not run</td><td>Add screenshot/log</td></tr>
+</tbody></table>
+</section>
+</div>
+</main>
+<footer>University of East London · Student Attendance System · Individual Project Report<br>Web version prepared from the supplied nine-page PDF.<br><a class="top" href="#top">Back to top ↑</a></footer>
+</body>
+</html>
